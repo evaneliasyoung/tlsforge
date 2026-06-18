@@ -1,0 +1,19 @@
+[tools]
+go = "1.26.4"
+golangci-lint = "2"
+
+[tasks.build]
+description = "Build the CLI"
+run = "go build -o tlsforge"
+
+[tasks.lint]
+description = "Lint project code"
+run = "golangci-lint-v2 run --path-mode=abs --show-stats=true --output.text.path=stdout"
+
+[tasks.format]
+description = "Format the code"
+run = "gotfmt -s -w ."
+
+[tasks.clean]
+description = "Clean build artefacts"
+run = "go clean"
